@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "author": "Youssef Al-Awady",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 230,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 10,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 65,
+      "left": 130,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "40"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 55,
+      "left": 405,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 125,
+      "left": 238,
+      "attrs": {
+        "value": "10000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "bb1:tp.1",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "uno:GND.1",
+      "bb1:tn.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:VCC",
+      "bb1:tp.7",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "bb1:tn.7",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:SDA",
+      "uno:2",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r1:1",
+      "dht1:SDA",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r1:2",
+      "bb1:tp.10",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "lcd1:VCC",
+      "bb1:tp.25",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "lcd1:GND",
+      "bb1:tn.25",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "lcd1:SDA",
+      "uno:A4",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "lcd1:SCL",
+      "uno:A5",
+      "purple",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
